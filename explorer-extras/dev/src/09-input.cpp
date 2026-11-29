@@ -1861,7 +1861,14 @@ void OnTick() {
         RECT rect;
         if (fileList && FileListRect(state->topLevel, fileList, &rect) &&
             !EqualRect(&rect, &state->lastRect)) {
+            RECT previous = state->lastRect;
             state->lastRect = rect;
+            static unsigned geometryLogCount = 0;
+            if (geometryLogCount++ < 200) {
+                Wh_Log(L"[geometry] source=Columns.OnTick fileList=%p thread=%lu old=(%ld,%ld)-(%ld,%ld) new=(%ld,%ld)-(%ld,%ld)",
+                       fileList, GetCurrentThreadId(), previous.left, previous.top, previous.right, previous.bottom,
+                       rect.left, rect.top, rect.right, rect.bottom);
+            }
             state->bridge.MoveAndResize(winrt::Windows::Graphics::RectInt32{
                 rect.left, rect.top, rect.right - rect.left,
                 rect.bottom - rect.top});

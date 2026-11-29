@@ -1,6 +1,6 @@
 # Columns / Details pane flicker diagnostics
 
-This fork currently contains the upstream Explorer Extras 1.0.22 source plus bounded geometry logging. It does **not** contain a behavioral flicker fix yet.
+This fork contains the Explorer Extras 1.0.22 source, bounded geometry logging, and an initial behavioral change for the Columns/Details interaction. The Details timer no longer repositions the Columns island on every tick; the regular Columns timer in `09-input.cpp` is now the sole owner of recurring Columns geometry updates. `PaneLeave()` retains its one-shot final synchronization.
 
 ## Build the diagnostic mod
 
@@ -30,14 +30,13 @@ Open Windhawk, create a new mod, replace its source with the complete contents o
 5. Disable the diagnostic mod and attach `geometry.log` from the path above.
 
 The added `[geometry]` entries are bounded to 200 events per source:
-- `source=DetailsTick.Columns`: the Columns island was repositioned by the Details timer's call to `PaneSyncPanel()`.
-- `source=Columns.OnTick`: the Columns island was repositioned by the regular Columns timer.
+- `source=Columns.OnTick`: the Columns island was repositioned by the regular Columns timer. This is now the only recurring Columns geometry update.
 - `source=DetailsPane.Island`: the Details island was repositioned because Explorer's native Details host rectangle changed.
 
-Each entry records the relevant HWND, UI thread ID and old/new rectangle. This should tell us whether the native Details host repeatedly changes size, whether the file-list rectangle oscillates, or whether the two islands are being repositioned independently.
+Each entry records the relevant HWND, UI thread ID and old/new rectangle. This should tell us whether the native Details host repeatedly changes size or whether the file-list rectangle oscillates. The old `DetailsTick.Columns` source should no longer appear.
 
 ## Important
 
-- This is a diagnostic build, not a fix.
+- The initial change is a testable fix attempt, not a confirmed resolution. It removes the redundant periodic geometry update; verify whether the flicker disappears with both Columns and the custom Details pane enabled.
 - Keep the regular mod disabled while the diagnostic mod is active; do not run both against the same Explorer window.
 - The diagnostic log is capped to avoid unbounded log growth.

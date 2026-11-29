@@ -2,7 +2,7 @@
 // @id              explorer-extras-flicker-diagnostic
 // @name            Explorer Extras (Flicker Diagnostics)
 // @description     Explorer Extras with flicker diagnostics
-// @version         1.0.22.1
+// @version         1.0.22.2
 // @author          Scworch
 // @github          https://github.com/AristideBH
 // @donateUrl       https://ko-fi.com/aristidebh

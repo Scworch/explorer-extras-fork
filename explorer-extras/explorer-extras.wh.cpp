@@ -19634,7 +19634,8 @@ bool PaneReadSelection(WindowState* state, DetailsPane* pane, std::wstring* key)
 
 void PaneStep(WindowState* state, DetailsPane* pane) {
     pane->ticks++;
-    PaneSyncPanel(state);
+    // OnTick in 09-input.cpp owns regular Columns geometry updates. Avoid moving
+    // the same island from the independent Details timer as well.
     PaneMediaTick(pane);
     if (pane->shortcutAt && GetTickCount64() >= pane->shortcutAt) {
         pane->shortcutAt = 0;

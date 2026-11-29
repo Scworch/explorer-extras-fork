@@ -1,9 +1,9 @@
 // ==WindhawkMod==
-// @id              explorer-extras
-// @name            Explorer Extras
-// @description     Additions for File Explorer, one switch per feature: Columns (Miller columns), a details and preview pane (PDF, text, Markdown, images, video, sound), and colour labels (tags) on files and folders.
-// @version         1.0.22
-// @author          AristideBH
+// @id              explorer-extras-flicker-diagnostic
+// @name            Explorer Extras (Flicker Diagnostics)
+// @description     Explorer Extras with flicker diagnostics
+// @version         1.0.22.1
+// @author          Scworch
 // @github          https://github.com/AristideBH
 // @donateUrl       https://ko-fi.com/aristidebh
 // @include         explorer.exe

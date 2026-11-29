@@ -2627,7 +2627,14 @@ void PaneSyncPanel(WindowState* state) {
     HWND fileList = FindVisibleChild(state->topLevel, L"SHELLDLL_DefView");
     RECT rect;
     if (fileList && FileListRect(state->topLevel, fileList, &rect) && !EqualRect(&rect, &state->lastRect)) {
+        RECT previous = state->lastRect;
         state->lastRect = rect;
+        static unsigned geometryLogCount = 0;
+        if (geometryLogCount++ < 200) {
+            Wh_Log(L"[geometry] source=DetailsTick.Columns fileList=%p thread=%lu old=(%ld,%ld)-(%ld,%ld) new=(%ld,%ld)-(%ld,%ld)",
+                   fileList, GetCurrentThreadId(), previous.left, previous.top, previous.right, previous.bottom,
+                   rect.left, rect.top, rect.right, rect.bottom);
+        }
         state->bridge.MoveAndResize(winrt::Windows::Graphics::RectInt32{rect.left, rect.top, rect.right - rect.left, rect.bottom - rect.top});
     }
 }
@@ -3549,6 +3556,13 @@ void PaneStep(WindowState* state, DetailsPane* pane) {
             return;
         }
     } else if (!EqualRect(&r, &pane->rect)) {
+        RECT previous = pane->rect;
+        static unsigned detailsGeometryLogCount = 0;
+        if (detailsGeometryLogCount++ < 200) {
+            Wh_Log(L"[geometry] source=DetailsPane.Island host=%p thread=%lu old=(%ld,%ld)-(%ld,%ld) new=(%ld,%ld)-(%ld,%ld)",
+                   host, GetCurrentThreadId(), previous.left, previous.top, previous.right, previous.bottom,
+                   r.left, r.top, r.right, r.bottom);
+        }
         pane->bridge.MoveAndResize(winrt::Windows::Graphics::RectInt32{r.left, r.top, r.right - r.left, r.bottom - r.top});
         pane->rect = r;
         // While the pane is being resized the preview is hidden (it jumped with each step) and
